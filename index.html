@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Global Drug Database</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6f9;
+        }
+
+        header {
+            background: #1e88e5;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            width: 95%;
+            margin: 20px auto;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        input, select {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #1e88e5;
+            color: white;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 5px;
+            color: white;
+            font-size: 12px;
+        }
+
+        .Antibiotic { background: #43a047; }
+        .Analgesic { background: #e53935; }
+        .Cardiovascular { background: #8e24aa; }
+        .Antidiabetic { background: #fb8c00; }
+        .Vaccine { background: #00897b; }
+        .Antimalarial { background: #3949ab; }
+        .Mental { background: #6d4c41; }
+        .Other { background: #546e7a; }
+    </style>
+</head>
+
+<body>
+
+
+    <header>
+    <div class="logo-section">
+        <div class="logo">💊</div>
+        <div class="site-title">Global Medicine Database</div>
+    </div>
+
+    <div class="user-section">
+        <div class="user-avatar">A</div>
+        <div>Global Drug  Database</div>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="controls">
+        <input type="text" id="searchInput" placeholder="Search medicine...">
+        <select id="categoryFilter">
+            <option value="">All Categories</option>
+            <option>Antibiotic</option>
+            <option>Analgesic</option>
+            <option>Cardiovascular</option>
+            <option>Antidiabetic</option>
+            <option>Antimalarial</option>
+            <option>Vaccine</option>
+            <option>Mental</option>
+            <option>Other</option>
+        </select>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Drug Name</th>
+                <th>Category</th>
+                <th>Use</th>
+                <th>Form</th>
+                <th>Strength</th>
+            </tr>
+        </thead>
+        <tbody id="drugTable"></tbody>
+    </table>
+
+</div>
+
+<script>
+
+const drugs = [
+
+    // Antibiotics
+    {name:"Amoxicillin", category:"Antibiotic", use:"Bacterial infections", form:"Capsule", strength:"500mg"},
+    {name:"Azithromycin", category:"Antibiotic", use:"Respiratory infections", form:"Tablet", strength:"250mg"},
+    {name:"Ciprofloxacin", category:"Antibiotic", use:"UTI & bacterial infections", form:"Tablet", strength:"500mg"},
+
+    // Analgesics
+    {name:"Paracetamol", category:"Analgesic", use:"Pain & fever", form:"Tablet", strength:"500mg"},
+    {name:"Ibuprofen", category:"Analgesic", use:"Inflammation & pain", form:"Tablet", strength:"400mg"},
+    {name:"Morphine", category:"Analgesic", use:"Severe pain", form:"Injection", strength:"10mg"},
+
+    // Cardiovascular
+    {name:"Atenolol", category:"Cardiovascular", use:"High blood pressure", form:"Tablet", strength:"50mg"},
+    {name:"Atorvastatin", category:"Cardiovascular", use:"High cholesterol", form:"Tablet", strength:"20mg"},
+
+    // Antidiabetic
+    {name:"Metformin", category:"Antidiabetic", use:"Type 2 diabetes", form:"Tablet", strength:"500mg"},
+    {name:"Insulin", category:"Antidiabetic", use:"Diabetes management", form:"Injection", strength:"100IU"},
+
+    // Antimalarial
+    {name:"Artemether/Lumefantrine", category:"Antimalarial", use:"Malaria treatment", form:"Tablet", strength:"20/120mg"},
+
+    // Vaccine
+    {name:"Hepatitis B Vaccine", category:"Vaccine", use:"Prevents Hepatitis B", form:"Injection", strength:"10mcg"},
+
+    // Mental Health
+    {name:"Fluoxetine", category:"Mental", use:"Depression", form:"Capsule", strength:"20mg"}
+
+    // You can add thousands more here
+];
+
+function displayDrugs(filterText = "", category = "") {
+    const table = document.getElementById("drugTable");
+    table.innerHTML = "";
+
+    drugs
+    .filter(drug => 
+        drug.name.toLowerCase().includes(filterText.toLowerCase()) &&
+        (category === "" || drug.category === category)
+    )
+    .forEach(drug => {
+        table.innerHTML += `
+            <tr>
+                <td>${drug.name}</td>
+                <td><span class="badge ${drug.category}">${drug.category}</span></td>
+                <td>${drug.use}</td>
+                <td>${drug.form}</td>
+                <td>${drug.strength}</td>
+            </tr>
+        `;
+    });
+}
+
+document.getElementById("searchInput").addEventListener("input", function(){
+    displayDrugs(this.value, document.getElementById("categoryFilter").value);
+});
+
+document.getElementById("categoryFilter").addEventListener("change", function(){
+    displayDrugs(document.getElementById("searchInput").value, this.value);
+});
+
+displayDrugs();
+
+</script>
+
+</body>
+</html>
